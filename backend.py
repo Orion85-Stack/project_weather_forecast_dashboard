@@ -1,9 +1,13 @@
 import requests
+from dotenv import load_dotenv
+import os
+load_dotenv()
 
-API_KEY = "5c76a6a3576b448c59c606aa23334732"
+api_key = os.getenv("WEATHER_API_KEY")
+
 
 def get_data(place, forecast_days=None):
-    url = f"http://api.openweathermap.org/data/2.5/forecast?q={place}&appid={API_KEY}"
+    url = f"http://api.openweathermap.org/data/2.5/forecast?q={place}&appid={api_key}"
     response = requests.get(url)
     data = response.json()
     filtered_data = data["list"]
